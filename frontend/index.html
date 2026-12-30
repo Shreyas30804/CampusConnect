@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusConnect — What's on campus</title>
+  <meta name="description" content="CampusConnect — discover, host and manage campus events." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132033'/%3E%3Ccircle cx='24' cy='32' r='13' fill='none' stroke='%23FFC53D' stroke-width='6'/%3E%3Ccircle cx='40' cy='32' r='13' fill='none' stroke='%23EE3D6E' stroke-width='6'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="CampusConnect home">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M16.5 7.5a6.5 6.5 0 1 0 0 9"/></svg>
+        </span>
+        <span class="brand-text">Campus<strong>Connect</strong></span>
+      </a>
+
+      <label class="search-box" for="searchInput">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchInput" type="search" placeholder="Search events, hosts, people" autocomplete="off" />
+        <kbd>/</kbd>
+      </label>
+
+      <div class="topbar-actions">
+        <button class="icon-btn badge-btn" id="announcementsBtn" type="button" title="Announcements chatbox" aria-label="Announcements chatbox" data-action="open-announcements">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+          <span class="icon-badge" id="announcementsBadge" hidden>0</span>
+        </button>
+        <button class="icon-btn" id="refreshBtn" type="button" title="Refresh data" aria-label="Refresh data">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        </button>
+        <div class="user-picker">
+          <button class="user-btn" id="userBtn" type="button" aria-haspopup="true" aria-expanded="false">
+            <span class="avatar" id="userAvatar">?</span>
+            <span class="user-meta">
+              <span class="user-name" id="userName">Signed out</span>
+              <span class="role-badge" id="userRole"></span>
+            </span>
+            <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="user-menu" id="userMenu" hidden></div>
+        </div>
+      </div>
+    </header>
+
+    <div id="bannerSlot"></div>
+    <main id="app" class="page">
+      <div class="loading-page">
+        <div class="spinner"></div>
+        <p>Loading CampusConnect…</p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>CampusConnect — the campus events hub</span>
+      <span>Flask + Supabase</span>
+    </footer>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>
